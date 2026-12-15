@@ -394,4 +394,4 @@ async def request_entity_too_large(request, exc):
     )
 
 if __name__ == "__main__":
-    uvicorn.run(app, host=config.api.host, port=config.api.port)
+    uvicorn.run(app, host=config.api.host, port=int(os.getenv("PORT", config.api.port)))

@@ -8,6 +8,7 @@ WORKDIR /app
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
     ffmpeg \
+    curl \
     build-essential \
     # OpenCV dependencies
     libgl1 \
@@ -34,7 +35,13 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Create necessary directories
-RUN mkdir -p uploads/backend uploads/frontend uploads/skin_lesion_output uploads/speech data
+RUN mkdir -p uploads/backend uploads/frontend uploads/skin_lesion_output uploads/speech data \
+    && useradd -m -u 1000 appuser \
+    && chown -R 1000:1000 /app
+
+# Hugging Face Spaces runs containers as uid 1000
+USER 1000
+ENV HOME=/home/appuser
 
 # Expose port
 EXPOSE 8000

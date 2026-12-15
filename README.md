@@ -1,3 +1,13 @@
+---
+title: Medico Assist
+emoji: 🩺
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 <div align="center">
  
 <h1 align="center"><strong>Madico Assist</strong></h1>
